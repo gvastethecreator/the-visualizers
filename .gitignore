@@ -1,0 +1,22 @@
+node_modules/
+dist/
+dist-site/
+coverage/
+logs/*
+!logs/.gitkeep
+*.log
+*.tsbuildinfo
+.DS_Store
+.vscode/*
+!.vscode/tasks.json
+.env*
+.local/
+
+# Local operator storage. Keep on disk. Do not track.
+.scratch/
+.wrangler/
+
+fixtures/external-consumer/pnpm-lock.yaml
+fixtures/external-consumer/node_modules/
+fixtures/external-consumer/*.tgz
+fixtures/external-consumer/fixtures/

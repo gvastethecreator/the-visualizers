@@ -1,0 +1,14 @@
+{
+  "name": "the-visualizers-external-consumer",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "the-visualizers": "file:./the-visualizers.tgz"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "7.1.2"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "name": "the-visualizers",
+  "version": "0.2.0",
+  "description": "Scenes that listen to a whole song and take as long as it does. For React, for any page and as an HTML element.",
+  "keywords": [
+    "audio",
+    "music",
+    "player",
+    "react",
+    "visualizer",
+    "waveform",
+    "web-component",
+    "webgl2"
+  ],
+  "homepage": "https://visualizers.gvaste.dev",
+  "bugs": "https://github.com/gvastethecreator/the-visualizers/issues",
+  "license": "MIT",
+  "author": "GVASTE (https://github.com/gvastethecreator)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gvastethecreator/the-visualizers.git"
+  },
+  "bin": {
+    "the-visualizers": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./eclipse": {
+      "types": "./dist/pieces/eclipse.d.ts",
+      "import": "./dist/eclipse.js"
+    },
+    "./matches": {
+      "types": "./dist/pieces/matches.d.ts",
+      "import": "./dist/matches.js"
+    },
+    "./react/eclipse": {
+      "types": "./dist/react/eclipse.d.ts",
+      "import": "./dist/react/eclipse.js"
+    },
+    "./react/matches": {
+      "types": "./dist/react/matches.d.ts",
+      "import": "./dist/react/matches.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "import": "./dist/element.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "vite --config vite.site.config.ts",
+    "build:lib": "vite build --config vite.lib.config.ts",
+    "build:types": "tsc -p tsconfig.lib.json",
+    "build": "pnpm run build:lib && pnpm run build:types",
+    "build:site": "vite build --config vite.site.config.ts",
+    "typecheck": "tsc --noEmit",
+    "typecheck:consumer": "tsc -p fixtures/external-consumer/tsconfig.json",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "format": "oxfmt . --ignore-path .prettierignore",
+    "format:check": "oxfmt --check . --ignore-path .prettierignore",
+    "test": "vitest run src",
+    "test:ssr-import": "node --input-type=module -e \"for (const file of ['index', 'eclipse', 'matches', 'react/eclipse', 'react/matches', 'element']) await import(`./dist/${file}.js`)\"",
+    "test:consumer": "node scripts/clean-consumer.ts && pnpm pack --out fixtures/external-consumer/the-visualizers.tgz && pnpm --dir fixtures/external-consumer install --ignore-workspace --lockfile-dir . --no-frozen-lockfile --ignore-scripts --config.node-linker=hoisted && pnpm run typecheck:consumer",
+    "deps:check": "pnpm outdated",
+    "audit": "pnpm audit --audit-level high",
+    "verify": "pnpm run typecheck && pnpm run lint && pnpm run format:check && pnpm run test && pnpm run build && pnpm run test:ssr-import && pnpm run test:consumer && pnpm run build:site",
+    "publish:site": "pnpm run build:site && pnpm dlx wrangler@4.177.0 deploy",
+    "prepublishOnly": "pnpm run build"
+  },
+  "devDependencies": {
+    "@fontsource-variable/special-gothic": "^6.0.0",
+    "@fontsource/special-gothic-expanded-one": "^6.0.0",
+    "@types/node": "26.6.12",
+    "@types/react": "^19.3.4",
+    "oxfmt": "0.85.0",
+    "oxlint": "1.100.0",
+    "react": "^19.3.1",
+    "typescript": "7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=12"
+  }
+}

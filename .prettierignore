@@ -1,0 +1,6 @@
+.scratch/**
+dist/**
+dist-site/**
+node_modules/**
+fixtures/external-consumer/**
+pnpm-lock.yaml

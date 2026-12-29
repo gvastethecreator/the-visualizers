@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "moduleDetection": "force",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "paths": {
+      "the-visualizers": ["./src/index.ts"],
+      "the-visualizers/*": ["./src/pieces/*.ts"]
+    }
+  },
+  "include": [
+    "src",
+    "site",
+    "vite.lib.config.ts",
+    "vitest.config.ts",
+    "scripts",
+    "vite.site.config.ts"
+  ],
+  "exclude": ["node_modules", "dist", "dist-site", "coverage"]
+}

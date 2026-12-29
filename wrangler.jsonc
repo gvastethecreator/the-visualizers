@@ -1,0 +1,10 @@
+// The site at https://visualizers.gvaste.dev: only the files of `dist-site/`, with no code on the server.
+{
+  "$schema": "https://unpkg.com/wrangler@4/config-schema.json",
+  "name": "visualizers",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./dist-site" },
+  "routes": [{ "pattern": "visualizers.gvaste.dev", "custom_domain": true }],
+}

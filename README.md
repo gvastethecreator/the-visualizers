@@ -92,6 +92,7 @@ A live stream or a microphone has no end, so there is no story to tell and these
 
 - All the pieces of a page share one WebGL context. In a list of bars, only the last one played or touched moves.
 - They work with mouse, touch and keyboard: arrows, Page Up, Page Down, Home and End. With `prefers-reduced-motion`, nothing moves but the place in the song.
+- Jumping inside a song needs a server that sends parts of a file (`Accept-Ranges: bytes`). Most do. Cloudflare Workers static assets do not: there, download the song first and give the audio a `blob:` address, as [the site](site/main.ts) does.
 - To start on its own without sound, give it a `<video muted playsinline>` with the song. Browsers do not let an `<audio>` start before the visitor touches the page.
 - Importing any entry on a server is safe.
 - There are no dependencies. React is optional.

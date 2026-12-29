@@ -131,10 +131,29 @@ function refuse(why: "bad" | "long") {
 function choose(next: Song) {
   song = next;
   failed = undefined;
-  audio.src = next === "own" ? own.address : `${base}songs/${next}.mp3`;
+  audio.removeAttribute("src");
+  audio.load();
   visualizer?.set(options());
-  if (!first) audio.play().catch(() => {});
   paint();
+  void addressOf(next).then((address) => {
+    if (song !== next) return;
+    audio.src = address;
+    if (!first) audio.play().catch(() => {});
+  });
+}
+
+const kept = new Map<Song, string>();
+
+/** The host of the site does not send a part of a file, and without that nobody can jump inside a song. So it is downloaded whole. */
+async function addressOf(id: Song) {
+  if (id === "own") return own.address;
+  const address = `${base}songs/${id}.mp3`;
+  try {
+    if (!kept.has(id)) kept.set(id, URL.createObjectURL(await (await fetch(address)).blob()));
+    return kept.get(id)!;
+  } catch {
+    return address;
+  }
 }
 
 const clock = (seconds: number) =>

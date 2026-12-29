@@ -71,7 +71,7 @@
     "format": "oxfmt . --ignore-path .prettierignore",
     "format:check": "oxfmt --check . --ignore-path .prettierignore",
     "test": "vitest run src",
-    "test:ssr-import": "node --input-type=module -e \"for (const file of ['index', 'eclipse', 'matches', 'react/eclipse', 'react/matches', 'element']) await import(`./dist/${file}.js`)\"",
+    "test:ssr-import": "node --input-type=module -e \"for (const file of ['index', 'eclipse', 'matches', 'react/eclipse', 'react/matches', 'element']) await import('./dist/' + file + '.js')\"",
     "test:consumer": "node scripts/clean-consumer.ts && pnpm pack --out fixtures/external-consumer/the-visualizers.tgz && pnpm --dir fixtures/external-consumer install --ignore-workspace --lockfile-dir . --no-frozen-lockfile --ignore-scripts --config.node-linker=hoisted && pnpm run typecheck:consumer",
     "deps:check": "pnpm outdated",
     "audit": "pnpm audit --audit-level high",

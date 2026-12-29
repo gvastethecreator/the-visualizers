@@ -1,0 +1,74 @@
+{
+  "name": "the-visualizers",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Scenes that listen to a whole song and take as long as it does. For React, for any page and as an HTML element.",
+  "keywords": [
+    "audio",
+    "music",
+    "player",
+    "react",
+    "visualizer",
+    "waveform",
+    "web-component",
+    "webgl2"
+  ],
+  "homepage": "https://visualizers.gvaste.dev",
+  "bugs": "https://github.com/gvastethecreator/the-visualizers/issues",
+  "license": "MIT",
+  "author": "GVASTE (https://github.com/gvastethecreator)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gvastethecreator/the-visualizers.git"
+  },
+  "bin": {
+    "the-visualizers": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/element.js"
+  ],
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./eclipse": {
+      "types": "./dist/pieces/eclipse.d.ts",
+      "import": "./dist/eclipse.js"
+    },
+    "./matches": {
+      "types": "./dist/pieces/matches.d.ts",
+      "import": "./dist/matches.js"
+    },
+    "./react/eclipse": {
+      "types": "./dist/react/eclipse.d.ts",
+      "import": "./dist/react/eclipse.js"
+    },
+    "./react/matches": {
+      "types": "./dist/react/matches.d.ts",
+      "import": "./dist/react/matches.js"
+    },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "import": "./dist/element.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=12"
+  }
+}

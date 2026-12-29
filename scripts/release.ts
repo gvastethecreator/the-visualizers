@@ -13,7 +13,7 @@ const git = (args: string[], input?: string) =>
   execFileSync("git", args, {
     encoding: "utf8",
     env: { ...process.env, GIT_INDEX_FILE: index },
-    stdio: ["pipe", "pipe", "ignore"],
+    stdio: ["pipe", "pipe", "inherit"],
     ...(input !== undefined && { input }),
   }).trim();
 
@@ -38,7 +38,7 @@ try {
     "-m",
     `Built from ${source}`,
   ]);
-  git(["tag", tag, commit]);
+  git(["tag", "-m", `the-visualizers ${own.version}`, tag, commit]);
   console.log(`${tag} is ready. Release it with: git push origin ${tag}`);
 } finally {
   rmSync(index, { force: true });

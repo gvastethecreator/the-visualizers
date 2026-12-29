@@ -1,4 +1,10 @@
 import type { Language } from "the-visualizers";
+import { version } from "../package.json";
+
+/** It is installed from the tag of its version. */
+const REPOSITORY = "gvastethecreator/the-visualizers";
+const PACKAGE = `github:${REPOSITORY}#v${version}`;
+export const COMMAND = `npx ${PACKAGE} score song.mp3`;
 
 export type Place = "full" | "page" | "bar";
 export type Song = "tide" | "prelude" | "own";
@@ -100,7 +106,8 @@ export function codeFor(
       tint && `tint="${tint}"`,
       bar && `style={{ height: 104 }}`,
     ];
-    return `import { useRef } from "react";
+    return `// npm install ${PACKAGE}
+import { useRef } from "react";
 import { ${name} } from "the-visualizers/react/${piece}";
 
 export function Song() {
@@ -115,14 +122,15 @@ export function Song() {
   }
   if (kind === "page") {
     const options = ["audio", bar && `shape: "bar"`, tint && `tint: "${tint}"`];
-    return `import { mount } from "the-visualizers";
+    return `// npm install ${PACKAGE}
+import { mount } from "the-visualizers";
 import { ${piece} } from "the-visualizers/${piece}";
 
 const audio = document.querySelector("audio");
 mount(document.querySelector("#scene"), ${piece}, { ${options.filter(Boolean).join(", ")} });`;
   }
   const own = [`piece="${piece}"`, `audio="song"`, bar && `shape="bar"`, tint && `tint="${tint}"`];
-  return `<script type="module" src="https://cdn.jsdelivr.net/npm/the-visualizers/dist/element.js"></script>
+  return `<script type="module" src="https://cdn.jsdelivr.net/gh/${REPOSITORY}@v${version}/dist/element.js"></script>
 
 <the-visualizer ${own.filter(Boolean).join(" ")}></the-visualizer>
 <audio id="song" src="/song.mp3" controls></audio>`;

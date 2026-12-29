@@ -37,5 +37,6 @@ A piece lasts what the song lasts, shows where the song peaks, and moves through
 
 - `pnpm run verify` before merging. It also installs the package in `fixtures/external-consumer`. That install needs ignore-workspace, lockfile-dir `.` (relative to the folder passed to `--dir`) and the hoisted node-linker.
 - A shader that does not compile falls back to the plain bar and says why in `onError`. Types do not catch it: look at the piece in a browser.
-- `pnpm run publish:site` puts the site at https://visualizers.gvaste.dev. Do not run it, or publish to npm, without being asked.
+- `pnpm run publish:site` puts the site at https://visualizers.gvaste.dev. Do not run it without being asked.
+- People install from the tag of a version, which holds only the built package. The package is not on npm. To release: raise `version`, put it in the three addresses of the README, commit, `pnpm run release` and push the tag, with permission.
 - Logs go to `logs/`, scratch to `.scratch/`.

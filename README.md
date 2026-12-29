@@ -18,8 +18,10 @@ Try both with your own song at [visualizers.gvaste.dev](https://visualizers.gvas
 ## Use it
 
 ```sh
-npm install the-visualizers
+npm install github:gvastethecreator/the-visualizers#v0.2.0
 ```
+
+It is not on npm. That address is the package already built, in the tag of its version. pnpm and Bun take it too.
 
 It follows the `<audio>` or `<video>` of the page, which keeps the sound, the volume and the play button.
 
@@ -50,9 +52,14 @@ visualizer.set({ tint: "#6a5cff" });
 visualizer.dispose();
 ```
 
-In HTML, with `the-visualizers/element`:
+In HTML, without installing anything:
 
 ```html
+<script
+  type="module"
+  src="https://cdn.jsdelivr.net/gh/gvastethecreator/the-visualizers@v0.2.0/dist/element.js"
+></script>
+
 <the-visualizer piece="eclipse" audio="song"></the-visualizer>
 <audio id="song" src="/song.mp3" controls></audio>
 ```
@@ -81,7 +88,7 @@ The same ones for the component and for `mount`. The element takes `piece`, `aud
 Without a score, the piece downloads the song a second time to read it. That needs CORS if the song is in another place, and it only works up to 15 minutes. Make the score once and none of that applies:
 
 ```sh
-npx the-visualizers score song.mp3
+npx github:gvastethecreator/the-visualizers#v0.2.0 score song.mp3
 ```
 
 It writes `song.score` next to the song, about 40 KB for each minute. It needs [ffmpeg](https://ffmpeg.org). Then use `score="/song.score"`.

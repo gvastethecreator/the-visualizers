@@ -4,7 +4,7 @@ import "./style.css";
 import { mount, type Language, type Position, type Visualizer } from "the-visualizers";
 import { eclipse } from "the-visualizers/eclipse";
 import { matches } from "the-visualizers/matches";
-import { codeFor, TEXT, type Kind, type Place, type Song } from "./text";
+import { codeFor, COMMAND, TEXT, type Kind, type Place, type Song } from "./text";
 
 const PIECES = { eclipse, matches };
 type Name = keyof typeof PIECES;
@@ -58,7 +58,7 @@ document.body.innerHTML = `
   <pre tabindex="0"><code></code></pre>
   <div class="tools"><label><span></span><input type="color"></label><button class="reset"></button><button class="copy"></button></div>
   <p class="score"><span></span> <code>score="/song.score"</code></p>
-  <pre class="command"><code>npx the-visualizers score song.mp3</code></pre>
+  <pre class="command"><code>${COMMAND}</code></pre>
 </aside>
 <video loop muted playsinline preload="auto" hidden></video>
 <input type="file" accept="audio/*" hidden>`;

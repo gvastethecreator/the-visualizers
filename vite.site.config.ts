@@ -6,6 +6,7 @@ const SITE = "https://visualizers.gvaste.dev/";
 
 export default defineConfig({
   root: "site",
+  server: { port: 46143, strictPort: true },
   base: process.env["SITE_BASE"] ?? "/",
   resolve: {
     alias: [

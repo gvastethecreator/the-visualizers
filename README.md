@@ -110,7 +110,8 @@ Node 26 and pnpm 12.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm run dev             # the site, with both pieces
+pnpm run dev             # both pieces at http://localhost:46143
+pnpm run tray            # control the local server from the Windows tray
 pnpm run verify          # types, lint, format, test, build, the package in another app and the site
 ```
 

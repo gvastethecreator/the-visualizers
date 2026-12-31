@@ -237,12 +237,7 @@ function sound() {
 document.addEventListener("click", (event) => {
   const button = (event.target as HTMLElement).closest("button");
   if (!button) return;
-  const {
-    piece: nextPiece,
-    place: nextPlace,
-    song: nextSong,
-    kind: nextKind,
-  } = button.dataset;
+  const { piece: nextPiece, place: nextPlace, song: nextSong, kind: nextKind } = button.dataset;
   if (nextPiece) {
     piece = nextPiece as Name;
     show();

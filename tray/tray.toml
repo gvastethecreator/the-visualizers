@@ -1,0 +1,5 @@
+id = "the-visualizers"
+name = "the-visualizers"
+url = "http://localhost:46143"
+icon = "icon.png"
+start = ["pnpm", "run", "dev"]

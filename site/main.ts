@@ -11,7 +11,7 @@ type Name = keyof typeof PIECES;
 const base = import.meta.env.BASE_URL;
 const ask = new URLSearchParams(location.search);
 
-let lang: Language = document.documentElement.lang === "es" ? "es" : "en";
+const lang: Language = document.documentElement.lang === "es" ? "es" : "en";
 let piece: Name = ask.get("piece") === "matches" ? "matches" : "eclipse";
 let place = (["page", "bar"].includes(ask.get("place") ?? "") ? ask.get("place") : "full") as Place;
 let song: Song = "tide";
@@ -43,7 +43,6 @@ document.body.innerHTML = `
   <p class="brand">the-visualizers</p>
   <div class="pieces" role="group"><button data-piece="eclipse"></button><button data-piece="matches"></button></div>
   <div class="places" role="group"><button data-place="full"></button><button data-place="page"></button><button data-place="bar"></button></div>
-  <div class="lang" role="group"><button data-lang="en" lang="en" aria-label="English">EN</button><button data-lang="es" lang="es" aria-label="Español">ES</button></div>
   <a class="source" href="https://github.com/gvastethecreator/the-visualizers">GitHub</a>
 </header>
 <main>
@@ -174,11 +173,9 @@ function paint() {
     });
   press("piece", piece, text);
   press("place", place, text);
-  press("lang", lang, {});
   press("kind", kind, { react: text.react, page: text.anyPage, html: text.html });
   $(".pieces").ariaLabel = text.pieces;
   $(".places").ariaLabel = text.places;
-  $(".lang").ariaLabel = text.language;
   $(".songs").ariaLabel = text.songs;
   $("h1").textContent = titleOf(song);
   $(".by").textContent = text[`${song}By`];
@@ -243,7 +240,6 @@ document.addEventListener("click", (event) => {
   const {
     piece: nextPiece,
     place: nextPlace,
-    lang: nextLang,
     song: nextSong,
     kind: nextKind,
   } = button.dataset;
@@ -252,15 +248,6 @@ document.addEventListener("click", (event) => {
     show();
   } else if (nextPlace) {
     place = nextPlace as Place;
-    visualizer?.set(options());
-  } else if (nextLang) {
-    lang = nextLang as Language;
-    try {
-      history.replaceState(null, "", `${base}${lang === "es" ? "es/" : ""}${location.search}`);
-      localStorage.setItem("visualizers-lang", lang);
-    } catch {
-      // Inside another page neither may be allowed.
-    }
     visualizer?.set(options());
   } else if (nextKind) kind = nextKind as Kind;
   else if (nextSong === "add") return file.click();
